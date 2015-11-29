@@ -45,7 +45,7 @@ This is normally called after writing to set_key_row
 
 Example command
 ```
-echo -n "1" > set_key_row
+$ echo -n "1" > set_key_row
 ```
 
 ## mode_game - Game mode (Write only)
@@ -55,8 +55,8 @@ Writing a 1 will enable game mode, writing a 0 will disable it.
 
 Example commands:
 ```
-echo -n "1" > mode_game
-echo -n "0" > mode_game
+$ echo -n "1" > mode_game
+$ echo -n "0" > mode_game
 ```
 
 ## mode_none - No effect mode (Write only)
@@ -64,7 +64,7 @@ This sets the Chroma to no effect mode. This file doesn't care what is written t
 
 Example command:
 ```
-echo -n "1" > mode_none
+$ echo -n "1" > mode_none
 ```
 
 ## mode_reactive - Reactive effect mode
@@ -74,8 +74,8 @@ This file accepts 1 byte which denoted the speed. Must be in the range of 1-3, 1
 
 Example commands
 ```
-echo -n -e "\x01\x00\xFF\xFF" > mode_reactive
-echo -n -e "\x03\xFF\x00\xFF" > mode_reactive
+$ echo -n -e "\x01\x00\xFF\xFF" > mode_reactive
+$ echo -n -e "\x03\xFF\x00\xFF" > mode_reactive
 ```
 First commands is reactive mode where the keys don't illuminate for that long with a cyan colour. The second is purple with the longest illumination time.
 
@@ -84,7 +84,7 @@ This mode the keyboard will cycle though the colour spectrum. Doesn't care what'
 
 Example command
 ```
-echo -n "1" > mode_spectrum
+$ echo -n "1" > mode_spectrum
 ```
 
 ## mode_pulsate - Pulsing effect mode (Write only)
@@ -92,7 +92,7 @@ This is only available for the Razer BlackWidow Ultimate 2013. This mode just fa
 
 Example command
 ```
-echo -n "1" > mode_pulsate
+$ echo -n "1" > mode_pulsate
 ```
 
 ## mode_static - Static effect mode (Write only)
@@ -102,7 +102,7 @@ This mode the keyboard shows a single colour. It accepts 3 bytes representing RG
 
 Example command
 ```
-echo -n -e "\xFF\x00\xFF" > mode_static
+$ echo -n -e "\xFF\x00\xFF" > mode_static
 ```
 
 ## mode_wave - Wave effect mode (Write only)
@@ -110,8 +110,8 @@ This mode sends colour waves across the keyboard. It accepts either 1 or 2 repre
 
 Example commands
 ```
-echo -n "1" > mode_wave
-echo -n "2" > mode_wave
+$ echo -n "1" > mode_wave
+$ echo -n "2" > mode_wave
 ```
 
 ## reset - Reset keyboard (Write only)
@@ -119,7 +119,7 @@ This command seems to reset the keyboard. It is called a fair bit by the officia
 
 Example command
 ```
-echo -n "1" > reset
+$ echo -n "1" > reset
 ```
 
 ## set_brightness - Sets keyboard brightness (Write only)
@@ -127,8 +127,8 @@ This accepts integers from 0-255. Not sure of the keyboards actual brightness re
 
 Example commands
 ```
-echo -n "0" > set_brightness
-echo -n "255" > set_brightness
+$ echo -n "0" > set_brightness
+$ echo -n "255" > set_brightness
 ```
 
 ## set_key_row - Sets colour of keyboard row (Write only)
@@ -152,5 +152,5 @@ Clears a row on the keyboard. Takes in 0-5
 
 Example command
 ```
-echo -n "0" > temp_clear_row
+$ echo -n "0" > temp_clear_row
 ```
