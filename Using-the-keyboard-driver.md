@@ -1,3 +1,12 @@
+**ATTENTION** This is waiting on pull request <https://github.com/pez2001/razer_blackwidow_chroma_driver/pull/38>
+
+
+
+***
+***
+***
+
+
 # Keyboard Driver
 Inside the folder of the device binded to the driver there will be some of the following files (some should disappear if they are not supported by the keyboard when we get multi-keyboard support). For all the example commands shown you need to be **root** to run them.
 
