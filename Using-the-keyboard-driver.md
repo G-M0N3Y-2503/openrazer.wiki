@@ -1,14 +1,10 @@
-**ATTENTION** This is waiting on pull request <https://github.com/pez2001/razer_blackwidow_chroma_driver/pull/38>
-
-
-
-***
-***
-***
-
-
 # Keyboard Driver
 Inside the folder of the device binded to the driver there will be some of the following files (some should disappear if they are not supported by the keyboard when we get multi-keyboard support). For all the example commands shown you need to be **root** to run them.
+
+**Example of the device path:**
+
+    /sys/bus/hid/drivers/razerkbd/<DEVICE ID>/
+
 
 ## device_type - Device Type (Read only)
 This file doesn't accept being written to but when it is read it will output a string identifying the type of device it is. I though using this would be easier than remembering the USB vender/product IDs.
@@ -140,6 +136,15 @@ $ echo -n "0" > set_brightness
 $ echo -n "255" > set_brightness
 ```
 
+## set_logo - Sets the on/off state of the Blade Stealth lid logo (Write only)
+This accepts either a 0 or 1 to disable or enable the LED. No brightness control is available.
+
+Example commands
+```
+$ echo -n "0" > set_logo
+$ echo -n "1" > set_logo
+```
+
 ## set_key_row - Sets colour of keyboard row (Write only)
 This command sets a row on the keyboard. It accepts 22 RGB values and a row index. The first byte should be the row index (0-5) and then 22 RGB values.
 
@@ -162,4 +167,13 @@ Clears a row on the keyboard. Takes in 0-5
 Example command
 ```
 $ echo -n "0" > temp_clear_row
+```
+
+## get_serial - Gets the serial number from the device
+Gets the serial number from the device, usually 2 numbers then 13 digits in my experience.
+
+Example command
+```
+$ cat get_serial
+XX1111111111111
 ```
