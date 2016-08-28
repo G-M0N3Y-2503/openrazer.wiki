@@ -12,6 +12,12 @@ Use the packages if you can they have many benefits like:
  * Registers with DKMS (Dynamic Kernel Module Support) - this recompiles the driver whenever a new kernel is installed.
 
 # Ubuntu 14.04, 14.10 Installation
+
+**GO [HERE](https://terrycain.github.io/razer-drivers/) and look for the Ubuntu section**
+
+
+---
+### Deprecated
 Ubuntu 14.04 LTS and 14.10 uses [Upstart](http://upstart.ubuntu.com/), an event-based init system replacement (later to be replaced by systemd.
 
 Ideally the best way to install the package is by using the Debian package files provided but until we've reached a stable point they won't exist. For now you'll need to create the packages manually.
@@ -48,6 +54,12 @@ sudo dpkg -r razer-chroma-driver
 ```
 
 # Ubuntu 15.04+ / Debian Installation
+
+**GO [HERE](https://terrycain.github.io/razer-drivers/) and look for the Ubuntu section**
+
+
+---
+### Deprecated
 Debian and Ubuntu 15.04 onwards uses [systemd](https://en.wikipedia.org/wiki/Systemd), a new init replacement which many major Linux distributions are like RedHat, Fedora etc....
 
 Ideally the best way to install the package is by using the Debian package files provided but until we've reached a stable point they won't exist. For now you'll need to create the packages manually.
