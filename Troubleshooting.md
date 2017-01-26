@@ -6,6 +6,11 @@ Running `make install` might fail depending on what Linux distribution you are u
 Read other issues, and look at the **closed** ones as they might have answers before you ask again. If you still can't compile then create an issue with a link to the output of `make` on **[Pastebin](http://pastebin.com)**.
 
 ----------------
+## Late Razer Blade Stealth
+If you use Ubuntu 16.10, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/terrycain/razer-drivers/issues/98
+
+
+----------------
 
 ## Logs
 * Service Log (Upstart/Ubuntu 14.04): `/var/log/upstart/razer_bcd.log`
