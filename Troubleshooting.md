@@ -13,8 +13,13 @@ If you use Ubuntu 16.10, it forces driver signing when secure boot is enabled. T
 ----------------
 
 ## Logs
+### Ubuntu
 * Service Log (Upstart/Ubuntu 14.04): `/var/log/upstart/razer_bcd.log`
 * System Log: `/var/log/syslog`
+### Arch Linux (and possibly other distros)
+* Kernel module log: `dmesg`
+* razer_mount log: `sudo journalctl -b | grep -i razer_mount`
+* Daemon log: `~/.razer-service/logs/razer.log`
 
 -------------
 
