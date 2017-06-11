@@ -1,3 +1,7 @@
+# Please note, that most parts of this wiki page are **NOT** up-to-date! Please follow with caution!
+
+***
+
 # Installing the keyboard driver
 **Attention** If using Ubuntu or Debian I would recommend using the scripts that generate the .deb packages as they do some extra clever things like set up automatically rebuilding the driver when the kernel changes.
 
