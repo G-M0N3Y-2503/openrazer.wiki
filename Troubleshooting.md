@@ -6,10 +6,6 @@ Read other issues, and look at the **closed** ones as they might have answers be
 ----------------
 
 ## Logs
-### Ubuntu
-* Service Log (Upstart/Ubuntu 14.04): `/var/log/upstart/razer_bcd.log`
-* System Log: `/var/log/syslog`
-### Arch Linux (and probably other distros)
 * Kernel module log: `dmesg`
 * razer_mount log: `sudo journalctl -b | grep -i razer_mount`
 * Daemon log: `~/.local/share/openrazer/logs/razer.log`
