@@ -1,14 +1,7 @@
-## Troubleshooting Guide
+# Troubleshooting Guide
 Before opening an issue stating it *doesn't work*, *can't compile* or it's *broken*, please check all dependencies have been installed.
 
-Running `make install` might fail depending on what Linux distribution you are using (sometimes even just a different version). Run `make` on a clean repository and see if that works, then that means you can't use `make install` and will have to install manually which is totally different than if `make` fails.
-
-Read other issues, and look at the **closed** ones as they might have answers before you ask again. If you still can't compile then create an issue with a link to the output of `make` on **[Pastebin](http://pastebin.com)**.
-
-----------------
-## Late Razer Blade Stealth
-If you use Ubuntu 16.10, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/terrycain/razer-drivers/issues/98
-
+Read other issues, and look at the **closed** ones as they might have answers before you ask again.
 
 ----------------
 
@@ -16,26 +9,27 @@ If you use Ubuntu 16.10, it forces driver signing when secure boot is enabled. T
 ### Ubuntu
 * Service Log (Upstart/Ubuntu 14.04): `/var/log/upstart/razer_bcd.log`
 * System Log: `/var/log/syslog`
-### Arch Linux (and possibly other distros)
+### Arch Linux (and probably other distros)
 * Kernel module log: `dmesg`
 * razer_mount log: `sudo journalctl -b | grep -i razer_mount`
-* Daemon log: `~/.razer-service/logs/razer.log`
+* Daemon log: `~/.local/share/openrazer/logs/razer.log`
 
--------------
+----------------
 
-## Python errors
-> `**ImportError: No module named 'razer'**`
+## Kernel Headers
+If you get a similar message when running `sudo dkms install razer_chroma_driver/1.0.0`, please install the kernel headers for your running kernel. After they are installed they have to be available at `/lib/modules/$(uname -r)/build` otherwise dkms won't find them.
+```
+Error! echo
+Your kernel headers for kernel 4.9.0-kali3-amd64 cannot be found at
+/lib/modules/4.9.0-kali3-amd64/build or /lib/modules/4.9.0-kali3-amd64/source.
+```
 
-The Python modules are not installed. Please copy them to: `/usr/lib/python3/dist-packages/razer`.
+----------------
 
--------------
-## Resolving Make Error 2
-An error may occur similar to this:
-<pre>:: COMPILING razer kernel modules
-========================================
-Makefile:9: recipe for target 'razer_drv' failed
-make: *** [razer_drv] Error 2</pre>
-This is caused by white space that leads up to the working directory. To resolve this, please store the repository in a directory that doesn't contain any spaces, such as:
- * `/home/user/sources/razer_blackwidow_chroma_driver` instead of `/home/users/Source Code/Razer Drivers`
+## plugdev
+The daemon requires the current user to be in the user group `plugdev`. You will get an error message while running `razer-daemon -Fv` to indicate that. To fix it, please run `sudo gpasswd -a <YOUR-USER> plugdev`.
 
-If you run `make razer_drv_verbose` it will log out the error more specifically (just in case the actual kernel driver is broken)
+----------------
+
+## Secure Boot
+If you use Ubuntu 16.10, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/terrycain/razer-drivers/issues/98
