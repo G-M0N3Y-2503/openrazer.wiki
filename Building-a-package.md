@@ -1,3 +1,9 @@
+> Please note, that this page is not complete and is just to be used as a reference.
+
+> Distributions marked with ?? are just, that instructions have not been written yet.
+
+---
+
 # Ubuntu / Linux Mint
 `scripts/build_debs.sh`
 
