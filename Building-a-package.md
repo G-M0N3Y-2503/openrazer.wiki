@@ -27,6 +27,7 @@ curl -O https://raw.githubusercontent.com/openrazer/OBS-packaging/master/openraz
 rpmdev-spectool -g -R openrazer.spec
 # install the build dependencies (can't find a better command)
 sudo zypper install python3-devel
+rpmbuild -bb openrazer.spec
 sudo zypper install ../RPMS/noarch/*.rpm
 ```
 
