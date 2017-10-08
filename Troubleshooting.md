@@ -23,9 +23,9 @@ Your kernel headers for kernel 4.9.0-kali3-amd64 cannot be found at
 ----------------
 
 ## plugdev
-The daemon requires the current user to be in the user group `plugdev`. You will get an error message while running `razer-daemon -Fv` to indicate that. To fix it, please run `sudo gpasswd -a <YOUR-USER> plugdev`.
+The daemon requires the current user to be in the user group `plugdev`. You will get an error message while running `openrazer-daemon -Fv` to indicate that. To fix it, please run `sudo gpasswd -a <YOUR-USER> plugdev`.
 
 ----------------
 
 ## Secure Boot
-If you use Ubuntu 16.10, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/terrycain/razer-drivers/issues/98
+If you use Ubuntu, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/terrycain/razer-drivers/issues/98 . You will know that you encounter this issue when running `sudo modprobe razerkbd` and getting the output of `modprobe: ERROR: could not insert 'razerkbd': Required key not available`
