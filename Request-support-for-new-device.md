@@ -1,4 +1,4 @@
-When creating an issue, please first [check if there is already an open issue](https://github.com/openrazer/openrazer/issues?q=is%3Aissue+is%3Aopen+label%3A%22Device+Support%22) for your device and contribute to that discussion. If there isn't, raise a new issue and be sure to include this information:
+Before creating an issue, please first [check if there is one already open](https://github.com/openrazer/openrazer/issues?q=is%3Aissue+is%3Aopen+label%3A%22Device+Support%22) for your device and contribute to that discussion. If there isn't, raise a new issue and be sure to include this information:
 
 * The output of:
 
