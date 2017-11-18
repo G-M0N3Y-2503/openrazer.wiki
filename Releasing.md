@@ -7,6 +7,13 @@
 * git push --tags
 * Push code to both master and stable!
 
+## github stuff
+* Create a release on github with a proper changelog
+* Create a xz-compressed archive of the source:
+* `export ver=2.1.1`
+* `git archive v$ver --prefix=openrazer-$ver/ | xz > openrazer-$ver.tar.xz`
+* Upload the xz to the binary section
+
 ## launchpad stuff
 1. Push to stable (Git)
 2. Import code on Launchpad (as it syncs every few hours)
