@@ -1,6 +1,5 @@
 # Prerequisites
-There are a few things you will need when reverse engineering the USB protocol device:
-
+There are a few things you will need when reverse engineering a USB protocol device:
   * The device you want to reverse
   * If the device you're reversing is a mouse or a keyboard, you will need additional mouse/keyboard.
   * Hypervisor capable of passing through a USB device.
@@ -8,9 +7,9 @@ There are a few things you will need when reverse engineering the USB protocol d
     * You could use KVM/QEMU inside of virt-manager. [Here's how you'd pass through the device in it.](https://i.imgur.com/UBw2pzU.png)
   * OS for the VM on the hypervisor - [Windows 10](https://www.microsoft.com/software-download/windows10) is recommended, however if the device/driver you're reversing only works in older version of Windows, then that's what you'll have to use.
   * The driver you're reversing installed on the VM.
-  * Wireshark on the host
+  * Wireshark installed on the host
 
-Before attempting to do anything you will need to pass the USB device of whatever you are reverse engineering through to the VM. Make sure the driver/software you are reversing can recognize the device.
+Before attempting to do anything, you will need to pass the USB device of whatever you are reverse engineering through to the VM. Make sure the driver/software you are reversing can recognize the device.
 
 I would also familarise yourself with the wireshark interface as it will be used extensively.
 
