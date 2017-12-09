@@ -13,18 +13,22 @@ Before attempting to do anything, you will need to pass the USB device of whatev
 
 I would also familarise yourself with the wireshark interface as it will be used extensively.
 
-# Phase 1 - (Research)
-Before you start reverse engineering you want to learn as much about the device as you can. The main thing would be a list of features. Throughout the rest of this "tutorial" I will be using the Razer BlackWidow Chroma as an example.
+# Phase 1 - Research
+First, you want to learn as much about the device as you can, you need to understand its capabilities before trying to re-implement them. The main thing would be a list of features. 
 
-The Chroma has full RGB backlit keys which are each individually addressable. This tells us two things, firstly that as the keyboard can access a whole spectrum of colours it wouldn't be a bad assumption to think that the keyboard using RGB (aka 1byte = RED, 1byte = GREEN, 1byte = BLUE, 3bytes total) to represent colours, similar to how you would represent colour in HTML like #FF0000 (RED). Secondly as each of the keys are individually addressable this means each key is probably represented by an RGB backlit value. So how might they accomplish this feature? you could send a Key ID and an RGB value to the keyboard to set up a key, this is OK but would take ages for lots of keys. You could send all of the keys RGB values but that's a lot of data. What we have found is that you set the keys on the keyboard on a row by row basis.
+Razer BlackWidow Chroma will be used as an example throughout the rest of this page.
+
+The Chroma has full RGB backlit keys which are each individually addressable. This tells us two things, firstly that as the keyboard can access a whole spectrum of colours, it wouldn't be a bad assumption to think that the keyboard is using simple RGB encoding (aka 1byte = RED, 1byte = GREEN, 1byte = BLUE, 3bytes total) to represent colours, similar to how you would represent colour in HTML, like #FF0000 (RED). 
+
+Secondly as each of the keys are individually addressable, this means each key is probably represented by an RGB backlit value. So how might they accomplish this feature? you could send a Key ID and an RGB value to the keyboard to set up a key, this is OK but would take ages for lots of keys. You could send all of the keys RGB values but that's a lot of data. What we have found is that you set the keys on the keyboard on a row by row basis.
 
 The Chroma has brightness settings, so it stands to reason that you would send a brightness value to the keyboard. Etc...
 
-What I normally do is go through the Razer Synapse app and take screenshots of all the various features and buttons you can click on.
+For documentation, you could go through the Razer Synapse app and take screenshots of all the various features and buttons you can click on.
 
-**Insert snaps of razer synapse app options**
+**Insert snaps of razer synapse app options** #TODO
 
-# Phase 2 (Setup)
+# Phase 2 - Setup
 When you start monitoring the USB traffic you will get a whole host of rubbish unless you filter out the unnecessary information. To create a Wireshark filter you will need the USB bus ID and the USB device ID, running `lsusb` will give you something similar to this. As you can see the bus ID is 5 and the device ID is 3. Other useful things to note is the USB Vendor ID is `0x1532` and the USB Product ID is `0x0203`.
 ```
 $ lsusb
@@ -44,14 +48,14 @@ Ok now the reason you have the additional keyboard is because when your logging 
 
 Open Synapse and set the device to its most inert state so in the case of the keyboard I set it to the None effect.
 
-# Phase 3 (Reverse Engineering)
+# Phase 3 - Reverse Engineering
 Once Wireshark is running, synapse is open and controlling the device we are good to start. Now here is where the repetitive fun begins. When the Razer Synapse app sends commands to the keyboard it uses a specific format. From that we can hopefully create a compatible driver.
 
 Clear any data Wireshark has captured, (a green lopsided triangle with a restart circular arrow). Now we are going to find out how the static mode is done. Switch the keyboard between the None and Static mode a few times. Stop the recording, save the packets. Repeat that a second time, starting at the beginning of the paragraph then move onto another feature.
 
 **Pictures of recording**
 
-# Phase 4 (Command Decoding)
+# Phase 4 - Decoding the protocol
 The Razer protocol is built up of various fields.
 * Start Byte, its 0x00 if its PC -> Device, its 0x02 when its Device -> PC.
 * ID Byte, this is normally 0xFF but it can vary.
