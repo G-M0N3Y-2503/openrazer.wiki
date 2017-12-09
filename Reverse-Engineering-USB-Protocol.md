@@ -1,7 +1,7 @@
 # Prerequisites
 There are a few things you will need when reverse engineering a USB protocol device:
   * The device you want to reverse
-  * If the device you're reversing is a mouse or a keyboard, you will need additional mouse/keyboard.
+  * If the device you're reversing is a mouse or a keyboard, you will need additional mouse/keyboard to avoid generating useless traffic and to be able to actually use the computer when your device is passed through.
   * Hypervisor capable of passing through a USB device.
     * You could use VirtualBox with VirtualBox Extension Pack
     * You could use KVM/QEMU inside of virt-manager. [Here's how you'd pass through a USB device in it.](https://i.imgur.com/UBw2pzU.png)
@@ -29,22 +29,35 @@ For documentation, you could go through the Razer Synapse app and take screensho
 **Insert snaps of razer synapse app options** #TODO
 
 # Phase 2 - Setup
-When you start monitoring the USB traffic you will get a whole host of rubbish unless you filter out the unnecessary information. To create a Wireshark filter you will need the USB bus ID and the USB device ID, running `lsusb` will give you something similar to this. As you can see the bus ID is 5 and the device ID is 3. Other useful things to note is the USB Vendor ID is `0x1532` and the USB Product ID is `0x0203`.
+To even be able to properly start Wireshark without having to resort to launching it as root(do not do that), you will need to add your user account to the _wireshark_ group and also use setcap to be able to read raw packets. Just execute the following commands while replacing _c0rn3j_ with your own username:
+```
+$ sudo gpasswd -a c0rn3j wireshark
+$ sudo setcap 'CAP_NET_RAW+eip CAP_NET_ADMIN+eip CAP_DAC_OVERRIDE+eip' /usr/bin/dumpcap
+```
+You now have to relog or reboot for the group permissions to take effect.
+
+To be able to monitor USB traffic, you need to load a kernel module(You will need to execute it again upon rebooting):
+```
+$ sudo modprobe usbmon
+```
+
+You are now ready to start Wireshark, do so. You should be able to see usbmon interfaces in the interfaces list. To know which one to pick, you need to know which bus it is on. 
 ```
 $ lsusb
 Bus 005 Device 003: ID 1532:0203 Razer USA, Ltd
 ```
-You will need to monitor USB traffic, to do this you will need to enable it in the kernel. To do so you need to load the kernel module using the following command as root.
-```
-modprobe usbmon
-```
-Now you are ready to start Wireshark, start it as root. Then click on the button that says "Interface List", this will bring up a dialog with all the interfaces you can record from (you might have to expand the window downwards). Tick all the "usbmon" interfaces and hit `start`. Wireshark should start and if any USB devices are active then it will be spamming the screen with packets. At the top of Wireshark there is a filter bar, using the filter below will filter out all irrelevant USB devices. The filter is pretty self explanatory and can be adapted to suit your needs.
+As you can see, the bus ID is 5 and the device ID is 3. Other useful things to note is the USB Vendor ID - `0x1532` and the USB Product ID - `0x0203`.
+
+Pick the usbmon interface with the same number as the bus ID of your device.
+
+Now you should be able to see all traffic on the bus, which is likely a lot if you have more USB devices. You need to filter out the unnecessary devices, to do so, you need to create a filter in Wireshark. To create one, you will need the USB bus ID and the USB device ID from **lsusb** which you've ran before. 
+
+Using the filter below will filter out all irrelevant USB devices:
 ```
 usb.bus_id == 5 && usb.device_address == 3
 ```
-**Pictures of greyed out areas like interface list, the checkboxes etc...**
 
-Ok now the reason you have the additional keyboard is because when your logging all USB traffic to the keyboard you don't want to log the traffic your generating when your just trying to use the computer - I think that makes sense. 
+**Pictures of greyed out areas like interface list, the checkboxes etc...**
 
 Open Synapse and set the device to its most inert state so in the case of the keyboard I set it to the None effect.
 
