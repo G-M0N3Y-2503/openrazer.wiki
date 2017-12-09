@@ -1,7 +1,16 @@
 # Prerequisites
-There are a few things you will need when reverse engineering the USB protocol device. Firstly you will need a device :wink:. You will also need an **additional keyboard**, **Virtualbox**, **VirtuaBox Extensions Pack**, a **Windows VM** (I normally use 7 for this, but [this](https://www.microsoft.com/software-download/windows10) has been reported to work), **Razer Synapse** installed on the VM and **Wireshark**. It goes without saying that you have access to root privileges. I would suggest that the Windows VM have only the Razer software on it and that's it, makes for a better testing environment.
+There are a few things you will need when reverse engineering the USB protocol device:
 
-Before attempting to do anything you will need to pass the USB device of whatever you are reverse engineering through to the Virtualbox VM. If synapse can recognise it and control it then you are in luck.
+  * The device you want to reverse
+  * If the device you're reversing is a mouse or a keyboard, you will need additional mouse/keyboard.
+  * Hypervisor capable of passing through a USB device.
+    * You could use VirtualBox with VirtualBox Extension Pack
+    * You could use KVM/QEMU inside of virt-manager. [Here's how you'd pass through the device in it.](https://i.imgur.com/UBw2pzU.png)
+  * OS for the VM on the hypervisor - [Windows 10](https://www.microsoft.com/software-download/windows10) is recommended, however if the device/driver you're reversing only works in older version of Windows, then that's what you'll have to use.
+  * The driver you're reversing installed on the VM.
+  * Wireshark on the host
+
+Before attempting to do anything you will need to pass the USB device of whatever you are reverse engineering through to the VM. Make sure the driver/software you are reversing can recognize the device.
 
 I would also familarise yourself with the wireshark interface as it will be used extensively.
 
