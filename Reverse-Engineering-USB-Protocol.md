@@ -62,11 +62,20 @@ usb.bus_id == 5 && usb.device_address == 3
 Open Synapse and set the device to its most inert state so in the case of the keyboard I set it to the None effect.
 
 # Phase 3 - Reverse Engineering
-Once Wireshark is running, synapse is open and controlling the device we are good to start. Now here is where the repetitive fun begins. When the Razer Synapse app sends commands to the keyboard it uses a specific format. From that we can hopefully create a compatible driver.
+Once Wireshark is running, Synapse is open and controlling the device, we are good to start. Now, here is where the repetitive fun begins. When the Razer Synapse app sends commands to the keyboard, it uses a specific format. From that we can hopefully create a compatible driver.
 
 Clear any data Wireshark has captured, (a green lopsided triangle with a restart circular arrow). Now we are going to find out how the static mode is done. Switch the keyboard between the None and Static mode a few times. Stop the recording, save the packets. Repeat that a second time, starting at the beginning of the paragraph then move onto another feature.
 
-**Pictures of recording**
+Having to click on every packet to see data is very annoying, you want to add relevant information as a column.
+![Adding data as column](https://i.imgur.com/IUEJtis.png)
+
+Now you're able to relatively quickly compare and see what's happening. However, you may notice those three ever-present three dots at the end of any longer string - This is a limitation of Wireshark (see [Bug 14265](https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=14265)).
+
+To read the data in full, you can either read the whole packet itself in Wireshark, or you can use tcpdump(and some bash voodoo) on a saved capture to generate human-readable text.
+
+You can then throw that in a [colorizer](https://sc3.c0rn3j.com/a4/)(which is a very simple PHP script) to strip it of all data except for the data portion of the packet and colorize depending if the command goes from host to device or device to host.
+
+![Colorizer site](https://i.imgur.com/EPrYg4N.png)
 
 # Phase 4 - Decoding the protocol
 The Razer protocol is built up of various fields.
@@ -94,5 +103,8 @@ The Number of bytes in `Sub Cmd + Params` should equal the number (remember its 
 
 After gathering lots of data, like the static effect in various colours, or the wave effect in each direction you can see we are starting to understand how the Synapse App works.
 
+# Phase 5 - Writing a test program
 
+This is #TODO
 
+Here should go an example of writing a very basic driver that can just flip some value (backlight intensity for example) - to have some barebones result a newbie can build upon.
