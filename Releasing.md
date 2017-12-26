@@ -12,7 +12,6 @@
 ## github stuff
 * Create a release on github with a proper changelog
 * Create a xz-compressed archive of the source:
-* `export ver=2.1.1`
 * `git archive v$ver --prefix=openrazer-$ver/ | xz > openrazer-$ver.tar.xz`
 * Upload the xz to the binary section
 
@@ -28,5 +27,5 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * git push
 
 ## OBS stuff
-* `./UPDATE.sh newversion`
+* `./UPDATE.sh $ver 1`
 * `osc commit`
