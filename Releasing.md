@@ -1,10 +1,12 @@
 # Only for the maintainer of this software!
 
 ## git repo stuff
-* Debian changelog (`dch -v 2.1`)
-* `bumpversion major/minor/patch`
-* git tag
-* git push --tags
+* `export ver=2.2.0`
+* Debian changelog (`dch -v $ver`)
+* `bumpversion --allow-dirty major/minor/patch`
+* `git commit -m "Release version $ver"`
+* `git tag -s v$ver -m "$ver"`
+* `git push --tags`
 * Push code to both master and stable!
 
 ## github stuff
