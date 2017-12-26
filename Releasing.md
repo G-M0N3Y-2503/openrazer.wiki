@@ -29,3 +29,6 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 ## OBS stuff
 * `./UPDATE.sh $ver 1`
 * `osc commit`
+
+## Solus stuff
+* Message @ikeydoherty on Telegram and tell him ^^
