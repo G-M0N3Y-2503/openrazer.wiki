@@ -13,7 +13,7 @@ Read other issues, and look at the **closed** ones as they might have answers be
 ----------------
 
 ## Kernel Headers
-If you get a similar message when running `sudo dkms install razer_chroma_driver/1.0.0`, please install the kernel headers for your running kernel. After they are installed they have to be available at `/lib/modules/$(uname -r)/build` otherwise dkms won't find them.
+If you get a similar message when running `sudo dkms install openrazer-driver/1.0.0`, please install the kernel headers for your running kernel. After they are installed they have to be available at `/lib/modules/$(uname -r)/build` otherwise dkms won't find them.
 ```
 Error! echo
 Your kernel headers for kernel 4.9.0-kali3-amd64 cannot be found at
