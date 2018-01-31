@@ -28,4 +28,4 @@ The daemon requires the current user to be in the user group `plugdev`. You will
 ----------------
 
 ## Secure Boot
-If you use Ubuntu, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/terrycain/razer-drivers/issues/98 . You will know that you encounter this issue when running `sudo modprobe razerkbd` and getting the output of `modprobe: ERROR: could not insert 'razerkbd': Required key not available`
+If you use Ubuntu, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/openrazer/openrazer/issues/98 . You will know that you encounter this issue when running `sudo modprobe razerkbd` and getting the output of `modprobe: ERROR: could not insert 'razerkbd': Required key not available`
