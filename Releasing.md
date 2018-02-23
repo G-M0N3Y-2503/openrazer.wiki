@@ -30,6 +30,7 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 
 ## OBS stuff
 * `./UPDATE.sh $ver 1`
+* `osc addremove`
 * `osc commit`
 
 ## Solus stuff
