@@ -6,6 +6,8 @@
 * `bumpversion --allow-dirty major/minor/patch`
 * `git commit -m "Release version $ver"`
 * `git tag -s v$ver -m "$ver"`
+* `git push`
+* `git push origin HEAD:stable`
 * `git push --tags`
 * Push code to both master and stable!
 
