@@ -34,3 +34,7 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 
 ## Solus stuff
 * Message @ikeydoherty on Telegram and tell him ^^
+
+## Void stuff
+* update `version` and `checksum` variable
+* open a PR in https://github.com/voidlinux/void-packages with the title `openrazer-meta: update to $ver`
