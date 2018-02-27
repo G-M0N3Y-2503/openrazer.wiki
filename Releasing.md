@@ -1,15 +1,14 @@
 # Only for the maintainer of this software!
 
 ## git repo stuff
-* `export ver=2.2.0`
-* Debian changelog (`dch -v $ver`)
+* `export ver=2.2.0` / `set ver 2.2.0`
+* Debian changelog (`dch -v $ver -D xenial -u high`)
 * `bumpversion --allow-dirty major/minor/patch`
 * `git commit -m "Release version $ver"`
 * `git tag -s v$ver -m "$ver"`
 * `git push`
 * `git push origin HEAD:stable`
 * `git push --tags`
-* Push code to both master and stable!
 
 ## github stuff
 * Create a release on github with a proper changelog
