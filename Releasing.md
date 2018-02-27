@@ -4,7 +4,7 @@
 * `export ver=2.2.0` / `set ver 2.2.0`
 * Debian changelog (`dch -v $ver -D xenial -u high`)
 * `bumpversion --allow-dirty major/minor/patch`
-* `git commit -m "Release version $ver"`
+* `git commit -a -m "Release version $ver"`
 * `git tag -s v$ver -m "$ver"`
 * `git push`
 * `git push origin HEAD:stable`
