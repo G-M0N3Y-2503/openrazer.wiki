@@ -5,7 +5,10 @@
 ---
 
 # Ubuntu / Linux Mint
-`scripts/build_debs.sh`
+```
+./scripts/build_debs.sh
+sudo dpkg -i ./dist/*.deb
+```
 
 # Fedora
 ```
