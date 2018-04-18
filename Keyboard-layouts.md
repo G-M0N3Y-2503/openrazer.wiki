@@ -5,6 +5,7 @@ Here's a list of known id-name mappings.
 | number | layout |
 | ------ | ------ |
 |   01   | en_US |
+|   02   | el_GR |
 |   03   | de_DE |
 |   06   | en_GB |
 
