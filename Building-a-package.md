@@ -43,5 +43,10 @@ Just build the package from the AUR
 # Gentoo
 ??
 
-# Debian
-??
+# Debian (9)
+git clone https://github.com/openrazer/openrazer -b TARGET_BRANCH
+cd openrazer
+sed -i '/linux-headers-generic/d' debian/control
+sudo apt install debhelper linux-headers-amd64 python3-setuptools lsb-release dkms # build dependencies
+./scripts/build_debs.sh
+sudo dpkg -i ./dist/*.deb
