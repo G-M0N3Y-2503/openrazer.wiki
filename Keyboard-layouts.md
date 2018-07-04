@@ -10,5 +10,6 @@ Here's a list of known id-name mappings.
 |   04   | fr_FR |
 |   06   | en_GB |
 |   12   | pt_PT |
+|   81   | en_US_mac |
 
 If your keyboard has another number than those, please open an issue with the 'number' and your keyboard layout (preferably including a screenshot).
