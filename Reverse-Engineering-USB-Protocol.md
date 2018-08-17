@@ -73,7 +73,7 @@ Now you're able to relatively quickly compare and see what's happening. However,
 
 To read the data in full, you can either read the whole packet itself in Wireshark, or you can use tcpdump(and some bash voodoo) on a saved capture to generate human-readable text.
 
-You can then throw that in a [colorizer](https://sc3.c0rn3j.com/a4/)(which is a very simple PHP script) to strip it of all data except for the data portion of the packet and colorize depending if the command goes from host to device or device to host.
+You can then throw that in a [colorizer](https://a4.rys.pw)(which is a very simple PHP script) to strip it of all data except for the data portion of the packet and colorize depending if the command goes from host to device or device to host.
 
 ![Colorizer site](https://i.imgur.com/EPrYg4N.png)
 
