@@ -28,7 +28,7 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * git push
 
 ## OBS stuff
-* `./UPDATE.sh $ver 1`
+* `./UPDATE.sh $ver 0`
 * `osc addremove`
 * `osc commit`
 
