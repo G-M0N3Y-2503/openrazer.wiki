@@ -31,10 +31,3 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * `./UPDATE.sh $ver 0`
 * `osc addremove`
 * `osc commit`
-
-## Solus stuff
-* Message @ikeydoherty on Telegram and tell him ^^
-
-## Void stuff
-* update `version` and `checksum` variable
-* open a PR in https://github.com/voidlinux/void-packages with the title `openrazer-meta: update to $ver`
