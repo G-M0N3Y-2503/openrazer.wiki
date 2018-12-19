@@ -3,6 +3,8 @@ Before opening an issue stating it *doesn't work*, *can't compile* or it's *brok
 
 Read other issues, and look at the **closed** ones as they might have answers before you ask again.
 
+**Also, please reboot and check if the issues persist.**
+
 ----------------
 
 ## Logs
