@@ -24,7 +24,7 @@ Your kernel headers for kernel 4.9.0-kali3-amd64 cannot be found at
 ----------------
 
 ## plugdev
-The driver/daemon requires the current user to be in the group `plugdev`. You will get an error message while running `openrazer-daemon -Fv` to indicate that (`User is not a member of the plugdev group`). To fix it, please run `sudo gpasswd -a <YOUR-USER> plugdev`.
+The driver/daemon requires the current user to be in the group `plugdev`. You will get an error message while running `openrazer-daemon -Fv` to indicate that (`User is not a member of the plugdev group`). To fix it, please run `sudo gpasswd -a <YOUR-USER> plugdev` and reboot.
 
 ----------------
 
