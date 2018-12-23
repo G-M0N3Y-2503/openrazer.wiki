@@ -1,7 +1,6 @@
 # Troubleshooting Guide
-Before opening an issue stating it *doesn't work*, *can't compile* or it's *broken*, please check all dependencies have been installed.
 
-Read other issues, and look at the **closed** ones as they might have answers before you ask again.
+The most common issues are listed below. Please check if that fixes your issue before opening an issue!
 
 **Also, please reboot and check if the issues persist.**
 
@@ -25,9 +24,11 @@ Your kernel headers for kernel 4.9.0-kali3-amd64 cannot be found at
 ----------------
 
 ## plugdev
-The daemon requires the current user to be in the user group `plugdev`. You will get an error message while running `openrazer-daemon -Fv` to indicate that. To fix it, please run `sudo gpasswd -a <YOUR-USER> plugdev`.
+The driver/daemon requires the current user to be in the group `plugdev`. You will get an error message while running `openrazer-daemon -Fv` to indicate that (`User is not a member of the plugdev group`). To fix it, please run `sudo gpasswd -a <YOUR-USER> plugdev`.
 
 ----------------
 
 ## Secure Boot
-If you use Ubuntu, it forces driver signing when secure boot is enabled. That prevents DKMS from working so either disable secure boot (easiest). Or check the bottom of this issue on how to sign the modules yourself - https://github.com/openrazer/openrazer/issues/98 . You will know that you encounter this issue when running `sudo modprobe razerkbd` and getting the output of `modprobe: ERROR: could not insert 'razerkbd': Required key not available` or `modprobe: ERROR: could not insert 'razerkbd': Operation not permitted`
+If you get one of the following errors when running `sudo modprobe razerkbd` (`modprobe: ERROR: could not insert 'razerkbd': Required key not available` or `modprobe: ERROR: could not insert 'razerkbd': Operation not permitted`), then the kernel doesn't allow the loading of an unsigned module because Secure Boot is enabled.
+
+The easiest solution is disabling Secure Boot in the BIOS/UEFI. The complicated solution is signing the built kernel modules, so that the kernel accepts them. See [#98](https://github.com/openrazer/openrazer/issues/98) or just use your favorite search engine.
