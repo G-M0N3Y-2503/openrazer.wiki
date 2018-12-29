@@ -2,15 +2,17 @@ You can get the physical keyboard layout from your keyboard with the command `ca
 
 Here's a list of known id-name mappings.
 
-| number | layout |
-| ------ | ------ |
-|   01   | en_US |
-|   02   | el_GR |
-|   03   | de_DE |
-|   04   | fr_FR |
-|   06   | en_GB |
-|   11   | it_IT |
-|   12   | pt_PT |
-|   81   | en_US_mac |
+| number | layout | string |
+| ------ | ------ | ------ |
+|   01   | en_US | US         |
+|   02   | el_GR | Greek      |
+|   03   | de_DE | German     |
+|   04   | fr_FR | French     |
+|   06   | en_GB | UK         |
+|   07   | ????? | Nordic     |
+|   10   | es_ES | Spanish    |
+|   11   | it_IT | Italian    |
+|   12   | pt_PT | Portuguese |
+|   81   | en_US_mac | US-mac |
 
 If your keyboard has another number than those, please open an issue with the 'number' and your keyboard layout (preferably including a photo of your keyboard).
