@@ -9,6 +9,8 @@ There are a few things you will need when reverse engineering a USB protocol dev
   * The driver you're reversing installed on the VM.
   * Wireshark installed on the host
 
+> **NOTE: Please make sure to save the captured data as `.pcapng` and not as `.pcap`!** Opening a `.pcap` and saving it as `.pcapng` is not sufficient.
+
 Before attempting to do anything, you will need to pass the USB device of whatever you are reverse engineering through to the VM. Make sure the driver/software you are reversing can recognize the device.
 
 I would also familarise yourself with the wireshark interface as it will be used extensively.
