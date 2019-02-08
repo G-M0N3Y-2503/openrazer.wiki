@@ -5,7 +5,7 @@ There are a few things you will need when reverse engineering a USB protocol dev
   * Hypervisor capable of passing through a USB device.
     * You could use VirtualBox with VirtualBox Extension Pack
     * You could use KVM/QEMU inside of virt-manager. [Here's how you'd pass through a USB device in it.](https://i.imgur.com/UBw2pzU.png)
-  * OS for the VM on the hypervisor - [Windows 10](https://www.microsoft.com/software-download/windows10) is recommended, however if the device/driver you're reversing only works in older version of Windows, then that's what you'll have to use.
+  * OS for the VM on the hypervisor - [Windows 10](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/) is recommended, however if the device/driver you're reversing only works in older version of Windows, then that's what you'll have to use.
   * The driver you're reversing installed on the VM.
   * Wireshark installed on the host
 
