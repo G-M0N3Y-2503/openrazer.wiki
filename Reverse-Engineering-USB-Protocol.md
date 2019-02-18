@@ -4,6 +4,7 @@ There are a few things you will need when reverse engineering a USB protocol dev
   * If the device you're reversing is a mouse or a keyboard, you will need additional mouse/keyboard to avoid generating useless traffic and to be able to actually use the computer when your device is passed through.
   * Hypervisor capable of passing through a USB device.
     * You could use VirtualBox with VirtualBox Extension Pack
+        * Make sure to add the user to the vboxuser group `sudo usermod -aG vboxusers <USERNAME>` and then reboot/relogin or else VirtualBox may not recognize any USB devices
     * You could use KVM/QEMU inside of virt-manager. [Here's how you'd pass through a USB device in it.](https://i.imgur.com/UBw2pzU.png)
   * OS for the VM on the hypervisor - [Windows 10](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/) is recommended, however if the device/driver you're reversing only works in older version of Windows, then that's what you'll have to use.
   * The driver you're reversing installed on the VM.
