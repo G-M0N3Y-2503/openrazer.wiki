@@ -7,6 +7,10 @@
 | 0x00 | 0xb8 |args 00|
 | 0x02 | 0x0c |custom frame?|
 | 0x04 | 0x06 |custom frame?|
+| 0x05 | 0x02 |probably set current onboard profile with param index|
+| 0x05 | 0x08 |set onboard profile, first param is index probably and the rest unknown|
+| 0x06 | 0x80 |args 0000|
+| 0x06 | 0x8e |some data as args|
 | 0x0b | 0x03 |args either 000400 or 000401 or 000500 or 000501 - calibration stuff|
 | 0x0b | 0x05 |calibration stuff|
 | 0x0b | 0x09 |args 00040000 or 00050100|
