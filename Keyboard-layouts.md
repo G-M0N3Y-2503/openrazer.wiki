@@ -10,6 +10,7 @@ Here's a list of known id-name mappings.
 |   04   | fr_FR | French     |
 |   06   | en_GB | UK         |
 |   07   | ????? | Nordic     |
+|   0C   | ja_JP | Japanese   |
 |   10   | es_ES | Spanish    |
 |   11   | it_IT | Italian    |
 |   12   | pt_PT | Portuguese |
