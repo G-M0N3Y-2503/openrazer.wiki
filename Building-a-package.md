@@ -8,7 +8,7 @@
 ```
 git clone https://github.com/openrazer/openrazer -b TARGET_BRANCH
 cd openrazer
-sudo apt install debhelper linux-headers-generic python3-setuptools lsb-release dkms # build dependencies
+sudo apt install debhelper dh-python linux-headers-generic python3-setuptools lsb-release dkms # build dependencies
 ./scripts/build_debs.sh
 sudo dpkg -i ./dist/*.deb
 ```
