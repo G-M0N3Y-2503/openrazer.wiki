@@ -2,7 +2,7 @@
 
 ## git repo stuff
 * `export ver=2.2.0` / `set ver 2.2.0`
-* Debian changelog (`dch -v $ver -D xenial -u high`)
+* Debian changelog (`dch -v $ver -D bionic -u high`)
 * `bumpversion --allow-dirty major/minor/patch`
 * `git commit -a -m "Release version $ver"`
 * `git tag -s v$ver -m "$ver"`
