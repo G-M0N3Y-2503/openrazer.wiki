@@ -17,10 +17,9 @@
 * Upload the xz to the binary section
 
 ## launchpad stuff
-1. Push to stable (Git)
-2. Import code on Launchpad (as it syncs every few hours)
+* Import code on Launchpad (as it syncs every few hours)
 https://code.launchpad.net/~openrazer/openrazer/+git/openrazer
-3. "Request builds" for stable
+* "Request builds" for stable
 https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 
 ## arch stuff
@@ -31,3 +30,6 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * `./UPDATE.sh $ver 0`
 * `osc addremove`
 * `osc commit`
+
+## Void stuff
+* update
