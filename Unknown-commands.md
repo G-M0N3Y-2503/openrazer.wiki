@@ -3,12 +3,16 @@
 | 0x00 | 0x00 ||
 | 0x00 | 0x08 |args either 00000000 or 01000000|
 | 0x00 | 0x87 |different return values|
+| 0x00 | 0xb3 |Viper, args 00|
 | 0x00 | 0xb5 |args 0100000000 or 0100100010|
 | 0x00 | 0xb8 |args 00|
 | 0x02 | 0x0c |custom frame?|
 | 0x04 | 0x06 |custom frame?|
 | 0x05 | 0x02 |probably set current onboard profile with param index|
 | 0x05 | 0x08 |set onboard profile, first param is index probably and the rest unknown|
+| 0x05 | 0x80 |Viper, args 01|
+| 0x05 | 0x81 |Viper, args 0101|
+| 0x05 | 0x8a |Viper, args 01|
 | 0x06 | 0x80 |args 0000|
 | 0x06 | 0x8e |some data as args|
 | 0x0b | 0x03 |args either 000400 or 000401 or 000500 or 000501 - calibration stuff|
