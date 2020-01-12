@@ -2,8 +2,9 @@
 |-------|-----|-------|
 | 0x00 | 0x00 ||
 | 0x00 | 0x08 |args either 00000000 or 01000000|
+| 0x00 | 0x33 |(Viper) Left hand/right hand switch, args: 0x00 right hand, 0x01 left hand|
 | 0x00 | 0x87 |different return values|
-| 0x00 | 0xb3 |Viper, args 00|
+| 0x00 | 0xb3 |See 0x33 (left/right hand mode)|
 | 0x00 | 0xb5 |args 0100000000 or 0100100010|
 | 0x00 | 0xb8 |args 00|
 | 0x02 | 0x0c |custom frame?|
