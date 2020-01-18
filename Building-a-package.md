@@ -19,6 +19,9 @@ sudo dnf install rpm-build rpmdevtools
 rpmdev-setuptree
 cd ~/rpmbuild/SPECS
 curl -O https://raw.githubusercontent.com/openrazer/OBS-packaging/master/openrazer.spec
+# To build from custom sources, pause here to edit openrazer.spec:
+# Replace the line with "#define gitcommit" with "%define gitcommit $yourcommit"
+# Optionally you will have to edit the first "Source0:" line to point to a different repository than openrazer/openrazer.
 spectool -g -R openrazer.spec
 sudo dnf -y builddep openrazer.spec
 rpmbuild -bb openrazer.spec
@@ -30,6 +33,7 @@ sudo dnf install ../RPMS/noarch/*.rpm
 sudo zypper install rpmdevtools rpm-build
 rpmdev-setuptree
 curl -O https://raw.githubusercontent.com/openrazer/OBS-packaging/master/openrazer.spec
+# To build from custom sources, pause here to edit openrazer.spec, see the Fedora section for details.
 rpmdev-spectool -g -R openrazer.spec
 # install the build dependencies (can't find a better command)
 sudo zypper install python3-devel
