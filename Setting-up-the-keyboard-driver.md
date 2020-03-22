@@ -1,6 +1,9 @@
 # Please note, that most parts of this wiki page are **NOT** up-to-date! Please follow with caution!
+## The instructions are likely very outdated and should not be followed unless you know what you're doing.
 
 ***
+
+### This page describes on how you could use OpenRazer through sysfs directly instead of through the user space daemon.
 
 # Installing the keyboard driver
 **Attention** If using Ubuntu or Debian I would recommend using the scripts that generate the .deb packages as they do some extra clever things like set up automatically rebuilding the driver when the kernel changes.
