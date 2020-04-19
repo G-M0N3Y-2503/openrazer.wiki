@@ -2,6 +2,8 @@
 
 The most common issues are listed below. Please check if that fixes your issue before opening an issue!
 
+Please make sure the device you're using is actually supported in the stable version of OpenRazer. Check that the device is listed at https://github.com/openrazer/openrazer/tree/stable#openrazer and you have the latest release installed.
+
 **Also, please reboot and check if the issues persist.**
 
 ----------------
