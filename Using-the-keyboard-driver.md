@@ -1,4 +1,5 @@
 # WARNING: This page is very likely outdated and is only valid to a certain extent.
+## Please don't follow it unless you know what you're doing!
 
 # Keyboard Driver
 Inside the folder of the device binded to the driver there will be some of the following files (some should disappear if they are not supported by the keyboard when we get multi-keyboard support). For all the example commands shown you need to be **root** or in the `plugdev` group to run them.
