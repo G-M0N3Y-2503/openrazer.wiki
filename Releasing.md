@@ -31,5 +31,5 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * `osc addremove`
 * `osc commit`
 
-## Void stuff
-* update
+## Website stuff
+* `./update-device-listings.py`
