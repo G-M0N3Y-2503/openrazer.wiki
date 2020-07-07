@@ -42,7 +42,62 @@ sudo zypper install ../RPMS/noarch/*.rpm
 ```
 
 # Arch Linux
-Just build the package from the AUR
+
+## Install from AUR
+Install the openrazer-meta or the openrazer-meta-git package from AUR.
+
+## Build packages from a different github repository
+This is useful if you want to build the openrazer packages from a fork of the main repository and/or from a specific git branch or commit.
+
+1. Git clone the [openrazer-meta-git](https://aur.archlinux.org/packages/openrazer-meta-git/) AUR package by going to its page and using the "Git Clone URL":
+    ```
+    git clone https://aur.archlinux.org/openrazer-git.git
+    ```
+2. Inside the openrazer-git directory there should e a PKGBUILD file. Inside it there is a line that defines the git source to use: `source=("git+https://github.com/openrazer/openrazer.git")`. You can edit this in one of the following ways:
+    * Edit this to use another git repo. For example, use your own fork of the openrazer repo:
+        ```
+        source=("git+https://github.com/<your github username>/openrazer.git")
+        ```
+    * Edit this to use a specific branch:
+        ```
+        source=("git+https://<git repo url>#branch=<branch name>")
+        ```
+    * Edit this to use a specific commit:
+        ```
+        source=("git+https://<git repo url>#commit=<commit hash>")
+        ```
+3. Run `makepkg -sC` in the PKGBUILD directory to build the openrazer packages. This will also install any needed dependencies.
+4. If the build was successful, the packages should be in the PKGBUILD directory with the extension `.pkg.tar.gz` or `.pkg.tar.zst`. Install them with `pacman -U`, for example:
+    ```
+    pacman -U ./*openrazer*.pkg.tar.*
+    ```
+
+## Build packages from a source directory
+This is useful if you are developing a feature and you want to build from the local source tree that you're working on.
+
+The steps are the same as in the previous section except for step 2. Instead of editing the `source` line, do the following and replace the `/path/to/your/openrazer/source/tree` with your own:
+```diff
+--- a/PKGBUILD
++++ b/PKGBUILD
+@@ -11,8 +11,12 @@ arch=('any')
+ url="https://github.com/openrazer/openrazer"
+ license=('GPL2')
+ makedepends=('git' 'python-setuptools')
+-source=("git+https://github.com/openrazer/openrazer.git")
+-sha256sums=('SKIP')
++source=()
++sha256sums=()
++
++prepare() {
++    cp -ar "/path/to/your/openrazer/source/tree" "$srcdir/openrazer"
++}
+
+ pkgver() {
+   cd "$_pkgbase"
+
+```
+
+This will copy your local openrazer source tree to the src directory used by makepkg instead of cloning it from git.
 
 # Gentoo
 ??
