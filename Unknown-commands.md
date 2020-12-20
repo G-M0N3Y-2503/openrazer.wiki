@@ -20,4 +20,6 @@
 | 0x0b | 0x05 |calibration stuff|
 | 0x0b | 0x09 |args 00040000 or 00050100|
 | 0x0b | 0x0b |e.g. 00040300 - calibration stuff|
+| 0x0d | 0x07 |args 000100, 000101, 000102, 000200, 000201, 000202|
+| 0x0d | 0x83 |00000000000017171d2b2b2b|
 | 0x0f | 0x02 |razer naga with 000008000000 for getting static color to work apparently|
