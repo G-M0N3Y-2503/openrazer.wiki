@@ -10,7 +10,7 @@ git clone https://github.com/openrazer/openrazer -b TARGET_BRANCH
 cd openrazer
 sudo apt install debhelper dh-python linux-headers-generic python3-setuptools lsb-release dkms # build dependencies
 ./scripts/build_debs.sh
-sudo dpkg -i ./dist/*.deb
+sudo apt install ./dist/*.deb
 ```
 
 # Fedora
@@ -109,5 +109,5 @@ cd openrazer
 sed -i '/linux-headers-generic/d' debian/control
 sudo apt install debhelper linux-headers-amd64 python3-setuptools lsb-release dkms # build dependencies
 ./scripts/build_debs.sh
-sudo dpkg -i ./dist/*.deb
+sudo apt install ./dist/*.deb
 ```
