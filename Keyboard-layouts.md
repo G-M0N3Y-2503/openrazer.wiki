@@ -12,6 +12,7 @@ Here's a list of known id-name mappings.
 |   07   | ????? | Nordic     |
 |   0A   | tr_TR | Turkish    |
 |   0C   | ja_JP | Japanese   |
+|   0F   | de_CH | Swiss German |
 |   10   | es_ES | Spanish    |
 |   11   | it_IT | Italian    |
 |   12   | pt_PT | Portuguese |
