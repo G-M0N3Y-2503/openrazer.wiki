@@ -23,3 +23,4 @@
 | 0x0d | 0x07 |args 000100, 000101, 000102, 000200, 000201, 000202|
 | 0x0d | 0x83 |00000000000017171d2b2b2b|
 | 0x0f | 0x02 |razer naga with 000008000000 for getting static color to work apparently|
+| 0x0f | 0x80 |args 0519030612; 1532:0a24|
