@@ -8,6 +8,7 @@ Here's a list of known id-name mappings.
 |   02   | el_GR | Greek      |
 |   03   | de_DE | German     |
 |   04   | fr_FR | French     |
+|   05   | ru_RU | Russian    |
 |   06   | en_GB | UK         |
 |   07   | ????? | Nordic     |
 |   0A   | tr_TR | Turkish    |
