@@ -7,7 +7,10 @@
 | 0x00 | 0xb3 |See 0x33 (left/right hand mode)|
 | 0x00 | 0xb5 |args 0100000000 or 0100100010|
 | 0x00 | 0xb8 |args 00|
+| 0x00 | 0xb9 |args 01|
 | 0x02 | 0x0c |custom frame?|
+| 0x02 | 0x12 |e.g. 011f00000000000000000000|
+| 0x02 | 0x92 |len 7 or 9, 021f0000000000|
 | 0x04 | 0x06 |custom frame?|
 | 0x05 | 0x02 |probably set current onboard profile with param index|
 | 0x05 | 0x08 |set onboard profile, first param is index probably and the rest unknown|
