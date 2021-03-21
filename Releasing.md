@@ -32,4 +32,5 @@ https://code.launchpad.net/~openrazer/+recipe/openrazer-stable
 * `osc commit`
 
 ## Website stuff
-* `./update-device-listings.py`
+* `./scripts/update-device-list.sh`
+* (Optional) Run `./scripts/watch.sh` and check http://localhost:4000
