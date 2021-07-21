@@ -27,3 +27,33 @@
 | 0x0d | 0x83 |00000000000017171d2b2b2b|
 | 0x0f | 0x02 |razer naga with 000008000000 for getting static color to work apparently|
 | 0x0f | 0x80 |args 0519030612; 1532:0a24|
+
+## On-board memory
+
+Slots on Synapse are Red, green, blue, cyan, ids for them are 0x02, 0x03, 0x04 & 0x05 (0x00 is the no-store profile, 0x01 the default profile, not used by on-board memory)
+
+Moving profile from slot 2 to slot 3
+```
+class cmd args
+06    8e  0000000000000000000000000000 # ???
+05    02  04 # start writing to slot index 4 = slot 3? or switch profile?
+05    08  04000000fa [more data] # write data, first byte slot index, next two should be offset, then 00, then fa and some random data
+05    08  04004000fa [more data]
+05    08  04008000fa [more data]
+05    08  0400c000fa [more data]
+0f    82  010500000000000000000000 # get extended mouse matrix effect for profile?
+0f    02  040003000000 # instead of varstore vs nostore as first byte (01/00) we get profile id there
+05    03  03 # clear slot index 3?
+```
+
+Switch profile (seems to not switch to device profile?)
+```
+class cmd args
+06    8e  0000000000000000000000000000
+05    02  01 # switch to profile 01
+06    80  0000
+06    8e  0000000000000000000000000000
+06    80  0000
+06    8e  0000000000000000000000000000
+```
+
